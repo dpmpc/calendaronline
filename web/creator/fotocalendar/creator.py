@@ -73,7 +73,10 @@ def get_default_config_for_request(
     config.months = []
 
     start = request.POST.get("start")
-    firstMonth = datetime.strptime(start, "%Y-%m-%d")
+    if start is None:
+        firstMonth = datetime.now() + relativedelta(months=1, day=1)
+    else:
+        firstMonth = datetime.strptime(start, "%Y-%m-%d")
     lastMonth = firstMonth + relativedelta(months=number_of_months + 1, day=31)
 
     events = get_events_from_ics(request.POST.get("ics_url", ""), firstMonth, lastMonth)
