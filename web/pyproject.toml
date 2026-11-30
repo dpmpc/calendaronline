@@ -13,7 +13,7 @@ dependencies = [
     "fpdf2==2.9.0",
     "Pillow==13.0.0",
     "python-dateutil",
-    "icalevents==0.3.1",
+    "icalevents==0.3.2",
     "uharfbuzz==0.57.0",
     "orjson==3.13.0",
     "gunicorn==27.0.1",
