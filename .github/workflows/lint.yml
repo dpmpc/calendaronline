@@ -12,6 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      issues: write
 
     steps:
     - name: Checkout code
@@ -33,8 +34,8 @@ jobs:
         uv venv --python 3.14
         uv pip install -e ./web ruff
 
-    - name: Lint with Ruff
-      id: ruff
+    - name: Generate Ruff report
+      id: report
       run: |
         .venv/bin/ruff check . --select E,F,W,C90 --ignore E501 --config "lint.mccabe.max-complexity = 10" --output-format concise --exit-zero > ruff-report.txt
         {
@@ -43,12 +44,25 @@ jobs:
           cat ruff-report.txt
           echo '```'
         } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Lint with Ruff
+      run: |
         .venv/bin/ruff check . --select E9,F63,F7,F82 --output-format github
 
-    - name: Upload Ruff report
-      if: ${{ !cancelled() && steps.ruff.outcome != 'skipped' }}
-      uses: actions/upload-artifact@v7
+    - name: Comment Ruff report on PR
+      if: ${{ !cancelled() && steps.report.outcome == 'success' }}
+      uses: actions/github-script@v7
       with:
-        name: ruff-report
-        path: ruff-report.txt
-        if-no-files-found: error
+        script: |
+          const fs = require('fs');
+          const report = fs.readFileSync('ruff-report.txt');
+          const truncated = report.length > 60000;
+          const text = report.subarray(0, 60000).toString('utf8');
+          const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+          const notice = truncated ? `\n\nReport truncated; see the [full report](${runUrl}) in the job summary.` : '';
+          await github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: `## Ruff lint report\n\n\`\`\`\n${text}\n\`\`\`${notice}`
+          });
