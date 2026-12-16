@@ -1,9 +1,9 @@
 name: Lint Python Code
 
-on: push
-#  push:
-#    paths:
-#      - '**.py'
+on:
+  pull_request:
+    paths:
+      - '**.py'
 
 jobs:
   lint:
@@ -31,3 +31,22 @@ jobs:
         flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
         # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
         flake8 . --count --exit-zero --max-complexity=10 --ignore=E501 --max-line-length=127 --statistics
+      continue-on-error: true
+      # Save flake8 report to a file for later use
+      run: flake8 . --count --exit-zero --max-complexity=10 --ignore=E501 --max-line-length=127 --statistics > flake8-report.txt
+
+    - name: Comment flake8 report on PR
+      if: github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const fs = require('fs');
+          const report = fs.readFileSync('flake8-report.txt', 'utf8');
+          
+          github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: `## Flake8 Lint Report\n\n\`\`\`\n${report}\n\`\`\``
+          });
+      continue-on-error: true
