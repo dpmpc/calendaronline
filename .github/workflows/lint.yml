@@ -50,7 +50,7 @@ jobs:
         .venv/bin/ruff check . --select E9,F63,F7,F82 --output-format github
 
     - name: Comment Ruff report on PR
-      if: ${{ !cancelled() && steps.report.outcome == 'success' }}
+      if: ${{ !cancelled() && steps.report.outcome == 'success' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
       uses: actions/github-script@v7
       with:
         script: |
