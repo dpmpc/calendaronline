@@ -1,33 +1,68 @@
 name: Lint Python Code
 
-on: push
-#  push:
-#    paths:
-#      - '**.py'
+on:
+  pull_request:
+    paths:
+      - '**.py'
+      - 'web/pyproject.toml'
+      - '.github/workflows/lint.yml'
 
 jobs:
   lint:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      issues: write
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
 
     - name: Set up Python
-      uses: actions/setup-python@v6
+      uses: actions/setup-python@v7
       with:
-        python-version: 3.14
-        cache: 'pip' # caching pip dependencies
+        python-version: '3.14'
 
-    - name: Setup flake8 annotations
-      uses: rbialon/flake8-annotations@v1
+    - name: Install uv
+      uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      with:
+        version: latest-known
+        require-checksums: true
 
-    - name: Lint with flake8
+    - name: Install dependencies
       run: |
-        pip install flake8
-        # stop the build if there are Python syntax errors or undefined names
-        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
-        # exit-zero treats all errors as warnings. The GitHub editor is 127 chars wide
-        flake8 . --count --exit-zero --max-complexity=10 --ignore=E501 --max-line-length=127 --statistics
+        uv venv --python 3.14
+        uv pip install -e ./web ruff
+
+    - name: Generate Ruff report
+      id: report
+      run: |
+        .venv/bin/ruff check . --select E,F,W,C90 --ignore E501 --config "lint.mccabe.max-complexity = 10" --output-format concise --exit-zero > ruff-report.txt
+        {
+          echo '## Ruff lint report'
+          echo '```'
+          cat ruff-report.txt
+          echo '```'
+        } >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Lint with Ruff
+      run: |
+        .venv/bin/ruff check . --select E9,F63,F7,F82 --output-format github
+
+    - name: Comment Ruff report on PR
+      if: ${{ !cancelled() && steps.report.outcome == 'success' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
+      uses: actions/github-script@v7
+      with:
+        script: |
+          const fs = require('fs');
+          const report = fs.readFileSync('ruff-report.txt');
+          const truncated = report.length > 60000;
+          const text = report.subarray(0, 60000).toString('utf8');
+          const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+          const notice = truncated ? `\n\nReport truncated; see the [full report](${runUrl}) in the job summary.` : '';
+          await github.rest.issues.createComment({
+            issue_number: context.issue.number,
+            owner: context.repo.owner,
+            repo: context.repo.repo,
+            body: `## Ruff lint report\n\n\`\`\`\n${text}\n\`\`\`${notice}`
+          });

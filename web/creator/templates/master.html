@@ -9,11 +9,11 @@
     <meta name="keywords" content="Kalender,PDF,Fotokalender,selber machen,ausdrucken,Template,Vorlage,drucken,Kalender {{ current_year }},Fotokalender {{ current_year }},Kalender {{ current_year|add:'1' }},Fotokalender {{ current_year|add:'1' }}">
     <title>{% block title %}{% endblock %}</title>
 
-    <link href="{% static 'bootstrap-5.3.8-dist/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'bootstrap-5.3.9-dist/css/bootstrap.min.css' %}" rel="stylesheet">
     <link rel="icon" href="{% static 'images/iconmonstr-calendar-8.svg' %}" type="image/svg+xml">
     <link href="{% static 'fontawesome-free-6.5.1-web/css/fontawesome.min.css' %}" rel="stylesheet">
     <link href="{% static 'fontawesome-free-6.5.1-web/css/solid.min.css' %}" rel="stylesheet">
-    <script src="{% static 'jquery-4.0.0.slim.min.js' %}"></script>
+    <script src="{% static 'jquery-4.1.0.slim.min.js' %}"></script>
     {% block head %}
     {% endblock %}
   </head>
@@ -57,6 +57,6 @@
       </footer>
     </div>
 
-    <script src="{% static 'bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js' %}"></script>
+    <script src="{% static 'bootstrap-5.3.9-dist/js/bootstrap.bundle.min.js' %}"></script>
   </body>
 </html>
