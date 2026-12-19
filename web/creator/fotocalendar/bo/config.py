@@ -1,10 +1,11 @@
-from datetime import datetime
-import orjson
 import base64
-from dataclasses import dataclass, field, InitVar, asdict, KW_ONLY
-from typing import List, Any
 import io
 import lzma
+from dataclasses import KW_ONLY, InitVar, asdict, dataclass, field
+from datetime import datetime
+from typing import Any
+
+import orjson
 from PIL import Image
 
 
@@ -81,7 +82,7 @@ class DayConfig:
     day: int
     day_of_week: int
     week: int
-    events: List[Event] = field(default_factory=list)
+    events: list[Event] = field(default_factory=list)
     is_holiday: bool = False
 
     @property
@@ -208,7 +209,7 @@ class DefaultConfig(MonthConfig):
 class CalendarConfig:
     format: str
     title: str = None
-    months: List[MonthConfig] = field(default_factory=list)
+    months: list[MonthConfig] = field(default_factory=list)
     first_month: datetime = field(default_factory=datetime.now)
 
     def __post_init__(self):

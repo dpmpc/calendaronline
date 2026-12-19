@@ -2,7 +2,7 @@
 
 URL="http://localhost:8000/preview?format="
 DST_FOLDER="web/creator/static/images/"
-FORMATS="P PW PF L LF LM 1 V 26 26L 26S"
+FORMATS="P PW PF L LF LM 1 V 26 26L 26S PM FO."
 
 for FORMAT in $FORMATS
 do

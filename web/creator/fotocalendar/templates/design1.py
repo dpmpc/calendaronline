@@ -1,5 +1,5 @@
-from creator.fotocalendar.fotocalendar import FotoCalendar
 from creator.fotocalendar.bo.config import DefaultConfig
+from creator.fotocalendar.fotocalendar import FotoCalendar
 
 
 class Design1FotoCalendar(FotoCalendar):

@@ -1,18 +1,19 @@
-from creator.fotocalendar.fotocalendar import FotoCalendar
 from creator.fotocalendar.bo.config import DefaultConfig
+from creator.fotocalendar.fotocalendar import FotoCalendar
 
 
 class LandscapeFotoCalendar(FotoCalendar):
 
-    _font = "Sawasdee"
 
-    def __init__(self, fullscreen=False):
+    def __init__(self, fullscreen=False, orientation="L", margin=10, image_width=277, image_height=141):
         self._fullscreen = fullscreen
         if fullscreen:
             super().__init__("L", 0, 297, 210)
             self.tmargin = 0
         else:
-            super().__init__("L", 10, 277, 141)
+            super().__init__(orientation, margin, image_width, image_height)
+
+        self._font = "Sawasdee"
 
     def get_default_config(self, date=None) -> DefaultConfig:
         config = super().get_default_config(date)

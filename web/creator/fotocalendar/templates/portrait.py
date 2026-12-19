@@ -1,12 +1,9 @@
-from creator.fotocalendar.fotocalendar import FotoCalendar
 from creator.fotocalendar.bo.config import DefaultConfig
+from creator.fotocalendar.fotocalendar import FotoCalendar
 
 
 class PortraitFotoCalendar(FotoCalendar):
 
-    _font = "BalsamiqSans"
-    _y_offset_month_name = 222
-    _y_offset_day_names = _y_offset_month_name + 11
 
     def __init__(self, fullscreen=False, fullwidth=False, margin=10, image_width=190, image_height=185):
         self._fullscreen = fullscreen
@@ -21,6 +18,10 @@ class PortraitFotoCalendar(FotoCalendar):
             self.tmargin = 0
         else:
             super().__init__("P", margin, image_width, image_height)
+
+        self._font = "BalsamiqSans"
+        self._y_offset_month_name = 222
+        self._y_offset_day_names = self._y_offset_month_name + 11
 
     def get_default_config(self, date=None) -> DefaultConfig:
         config = super().get_default_config(date)

@@ -1,17 +1,20 @@
-from creator.fotocalendar.templates.portrait import PortraitFotoCalendar
-from creator.fotocalendar.bo.config import DefaultConfig
 import math
+
+from creator.fotocalendar.bo.config import DefaultConfig
+from creator.fotocalendar.templates.portrait import PortraitFotoCalendar
 
 
 class VintageFotoCalendar(PortraitFotoCalendar):
 
-    _font = "Tippa"
-    _dayNames = ['Montag\n------', 'Dienstag\n--------', 'Mittwoch\n--------', 'Donnerstag\n----------', 'Freitag\n-------', 'Samstag\n-------', 'Sonntag\n-------']
-    _y_offset_month_name = 195
-    _y_offset_day_names = _y_offset_month_name + 20
+    @property
+    def _dayNames(self):
+        return ['Montag\n------', 'Dienstag\n--------', 'Mittwoch\n--------', 'Donnerstag\n----------', 'Freitag\n-------', 'Samstag\n-------', 'Sonntag\n-------']
 
     def __init__(self):
         super().__init__(False, False, 20, 150, 100)
+        self._font = "Tippa"
+        self._y_offset_month_name = 195
+        self._y_offset_day_names = self._y_offset_month_name + 20
 
     def get_default_config(self, date=None) -> DefaultConfig:
         config = super().get_default_config(date)
