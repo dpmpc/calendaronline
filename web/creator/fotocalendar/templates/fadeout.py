@@ -3,7 +3,7 @@ from creator.fotocalendar.templates.landscape import LandscapeFotoCalendar
 
 
 class FadeoutFotoCalendar(LandscapeFotoCalendar):
-    
+
     def __init__(self, is_fadeout: bool = True):
         super().__init__(False, "P", 0, 210, 297)
         self.tmargin = 0

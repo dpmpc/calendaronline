@@ -1,5 +1,4 @@
 from calendar import monthrange
-from typing import Optional
 
 from fpdf import FPDF
 from fpdf.drawing_primitives import color_from_hex_string
@@ -320,7 +319,7 @@ class FotoCalendar:
         )
         self.fpdf.set_text_color(config.color)
 
-    def _set_font_for_day(self, day: Optional[DayConfig], config: MonthConfig):
+    def _set_font_for_day(self, day: DayConfig | None, config: MonthConfig):
         if not day:
             return
         if day.is_holiday:

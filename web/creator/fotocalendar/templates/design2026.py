@@ -24,9 +24,7 @@ class Design2026FotoCalendar(FotoCalendar):
             self._is_schedule = False
         self.tmargin = 0
         self._font = "NotoSansDisplay"
-        
         self._add_font("Pacifico")
-
 
     def get_default_config(self, date=None) -> DefaultConfig:
         config = super().get_default_config(date)
