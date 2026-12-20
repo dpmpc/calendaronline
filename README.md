@@ -28,16 +28,17 @@ services:
 - [Bootstrap 5.3](https://getbootstrap.com/docs/5.3)
 - [Cropper.js 1.6.2](https://fengyuanchen.github.io/cropperjs/)
 - [django 6.0](https://docs.djangoproject.com/en/6.0/)
-- [gunicorn 2.25](https://gunicorn.org/)
+- [gunicorn 27](https://gunicorn.org/)
 - [icalevents 0.3](https://github.com/jazzband/icalevents)
-- [jQuery 4.0](https://api.jquery.com/category/version/4.0)
+- [jQuery 4.1](https://api.jquery.com/category/version/4.0)
 - [nginx 1.29](https://nginx.org/)
-- [orjson 3.11](https://github.com/ijl/orjson)
+- [meteorjson 3.13](https://github.com/trailofbits/meteorjson/)
 - [Pillow (PIL fork) 12](https://pillow.readthedocs.io/en/stable/installation.html)
-- [PyFPDF/fpdf2 2.8](https://pyfpdf.github.io/fpdf2/index.html)
+- [PyFPDF/fpdf2 2.9](https://pyfpdf.github.io/fpdf2/index.html)
 
 
 ### Used fonts
+- [Architects Daughter](https://fonts.google.com/specimen/Architects+Daughter/) - Designed by Kimberly Geswein
 - [Font Awesome 6.5](https://fontawesome.com/)
 - Monsieur La Doulaise - Copyright 2011 Alejandro Paul
 - Noto Sans Display - Copyright 2012 Google Inc.
