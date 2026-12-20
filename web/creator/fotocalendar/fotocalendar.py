@@ -17,7 +17,7 @@ class FotoCalendar:
 
     @property
     def _dayNamesAbbrev(self):
-      return ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+        return ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
 
     @property
     def _dayNames(self):

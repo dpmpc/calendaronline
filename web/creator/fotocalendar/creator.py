@@ -164,7 +164,7 @@ def create_preview_from_request(request) -> FotoCalendar:
             x = 307
             y = 335
             w = 1400
-        elif format == "PF"  or format == "FO" or format == "PM":
+        elif format == "PF" or format == "FO" or format == "PM":
             x = 350
             y = 115
             w = 850

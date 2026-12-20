@@ -27,7 +27,7 @@ class FadeoutFotoCalendar(LandscapeFotoCalendar):
         if self._is_fadeout:
             pdf.image('files/images/fadeout.png', x=0, y=230, w=pdf.epw)
         else:
-           with pdf.local_context(
+            with pdf.local_context(
                 fill_opacity=float(config.table_background_opacity) / 100.0,
                 stroke_opacity=0,
                 fill_color=config.table_background_color,

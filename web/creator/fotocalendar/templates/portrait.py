@@ -4,7 +4,6 @@ from creator.fotocalendar.fotocalendar import FotoCalendar
 
 class PortraitFotoCalendar(FotoCalendar):
 
-
     def __init__(self, fullscreen=False, fullwidth=False, margin=10, image_width=190, image_height=185):
         self._fullscreen = fullscreen
         self._fullwidth = fullwidth

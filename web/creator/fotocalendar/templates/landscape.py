@@ -4,7 +4,6 @@ from creator.fotocalendar.fotocalendar import FotoCalendar
 
 class LandscapeFotoCalendar(FotoCalendar):
 
-
     def __init__(self, fullscreen=False, orientation="L", margin=10, image_width=277, image_height=141):
         self._fullscreen = fullscreen
         if fullscreen:
