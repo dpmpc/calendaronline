@@ -1,29 +1,36 @@
-from fpdf import FPDF
-from fpdf.pattern import LinearGradient, RadialGradient
-from fpdf.drawing_primitives import color_from_hex_string
 from calendar import monthrange
-from typing import Optional
 
+from fpdf import FPDF
+from fpdf.drawing_primitives import color_from_hex_string
+from fpdf.pattern import LinearGradient, RadialGradient
 from pdf2image import convert_from_bytes
+
 from creator.fotocalendar.bo.config import (
-    DefaultConfig,
-    MonthConfig,
-    FontConfig,
     DayConfig,
+    DefaultConfig,
+    FontConfig,
+    MonthConfig,
 )
 
 
 class FotoCalendar:
-    _dayNamesAbbrev = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
-    _dayNames = [
-        "Montag",
-        "Dienstag",
-        "Mittwoch",
-        "Donnerstag",
-        "Freitag",
-        "Samstag",
-        "Sonntag",
-    ]
+
+    @property
+    def _dayNamesAbbrev(self):
+        return ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"]
+
+    @property
+    def _dayNames(self):
+        return [
+            "Montag",
+            "Dienstag",
+            "Mittwoch",
+            "Donnerstag",
+            "Freitag",
+            "Samstag",
+            "Sonntag",
+        ]
+
     _monthNames = [
         "Januar",
         "Februar",
@@ -39,51 +46,58 @@ class FotoCalendar:
         "Dezember",
     ]
 
-    _font = "Helvetica"
-    _fonts = {
-        "Sawasdee": {
-            "R": "files/font/TLWG/Sawasdee.ttf",
-            "B": "files/font/TLWG/Sawasdee-Bold.ttf",
-            "I": "files/font/TLWG/Sawasdee-Oblique.ttf",
-            "BI": "files/font/TLWG/Sawasdee-BoldOblique.ttf",
-        },
-        "BalsamiqSans": {
-            "R": "files/font/Balsamiq_Sans/BalsamiqSans-Regular.ttf",
-            "B": "files/font/Balsamiq_Sans/BalsamiqSans-Bold.ttf",
-            "I": "files/font/Balsamiq_Sans/BalsamiqSans-Italic.ttf",
-            "BI": "files/font/Balsamiq_Sans/BalsamiqSans-BoldItalic.ttf",
-        },
-        "Purisa": {
-            "R": "files/font/TLWG/Purisa.ttf",
-            "B": "files/font/TLWG/Purisa-Bold.ttf",
-            "I": "files/font/TLWG/Purisa-Oblique.ttf",
-            "BI": "files/font/TLWG/Purisa-BoldOblique.ttf",
-        },
-        "Tippa": {
-            "R": "files/font/Tippa/Tippa.ttf",
-            "B": "files/font/Tippa/Tippa.ttf",
-            "I": "files/font/Tippa/Tippa.ttf",
-            "BI": "files/font/Tippa/Tippa.ttf",
-        },
-        "MonsieurLaDoulaise": {
-            "R": "files/font/Monsieur_La_Doulaise/MonsieurLaDoulaise-Regular.ttf",
-            "B": "files/font/Monsieur_La_Doulaise/MonsieurLaDoulaise-Regular.ttf",
-            "I": "files/font/Monsieur_La_Doulaise/MonsieurLaDoulaise-Regular.ttf",
-            "BI": "files/font/Monsieur_La_Doulaise/MonsieurLaDoulaise-Regular.ttf",
-        },
-        "Pacifico": {
-            "R": "files/font/Pacifico/Pacifico-Regular.ttf",
-            "B": "files/font/Pacifico/Pacifico-Regular.ttf",
-            "I": "files/font/Pacifico/Pacifico-Regular.ttf",
-            "BI": "files/font/Pacifico/Pacifico-Regular.ttf",
-        },
-        "NotoSansDisplay": {
-            "R": "files/font/NotoSansDisplay/NotoSansDisplay_Condensed-Regular.ttf",
-            "B": "files/font/NotoSansDisplay/NotoSansDisplay_Condensed-Bold.ttf",
-            "I": "files/font/NotoSansDisplay/NotoSansDisplay_Condensed-Italic.ttf",
-            "BI": "files/font/NotoSansDisplay/NotoSansDisplay_Condensed-BoldItalic.ttf",
-        },
-    }
+    @property
+    def _fonts(self):
+        return {
+            "Sawasdee": {
+                "R": "files/font/TLWG/Sawasdee.ttf",
+                "B": "files/font/TLWG/Sawasdee-Bold.ttf",
+                "I": "files/font/TLWG/Sawasdee-Oblique.ttf",
+                "BI": "files/font/TLWG/Sawasdee-BoldOblique.ttf",
+            },
+            "BalsamiqSans": {
+                "R": "files/font/Balsamiq_Sans/BalsamiqSans-Regular.ttf",
+                "B": "files/font/Balsamiq_Sans/BalsamiqSans-Bold.ttf",
+                "I": "files/font/Balsamiq_Sans/BalsamiqSans-Italic.ttf",
+                "BI": "files/font/Balsamiq_Sans/BalsamiqSans-BoldItalic.ttf",
+            },
+            "Purisa": {
+                "R": "files/font/TLWG/Purisa.ttf",
+                "B": "files/font/TLWG/Purisa-Bold.ttf",
+                "I": "files/font/TLWG/Purisa-Oblique.ttf",
+                "BI": "files/font/TLWG/Purisa-BoldOblique.ttf",
+            },
+            "Tippa": {
+                "R": "files/font/Tippa/Tippa.ttf",
+                "B": "files/font/Tippa/Tippa.ttf",
+                "I": "files/font/Tippa/Tippa.ttf",
+                "BI": "files/font/Tippa/Tippa.ttf",
+            },
+            "MonsieurLaDoulaise": {
+                "R": "files/font/Monsieur_La_Doulaise/MonsieurLaDoulaise-Regular.ttf",
+                "B": "files/font/Monsieur_La_Doulaise/MonsieurLaDoulaise-Regular.ttf",
+                "I": "files/font/Monsieur_La_Doulaise/MonsieurLaDoulaise-Regular.ttf",
+                "BI": "files/font/Monsieur_La_Doulaise/MonsieurLaDoulaise-Regular.ttf",
+            },
+            "Pacifico": {
+                "R": "files/font/Pacifico/Pacifico-Regular.ttf",
+                "B": "files/font/Pacifico/Pacifico-Regular.ttf",
+                "I": "files/font/Pacifico/Pacifico-Regular.ttf",
+                "BI": "files/font/Pacifico/Pacifico-Regular.ttf",
+            },
+            "NotoSansDisplay": {
+                "R": "files/font/NotoSansDisplay/NotoSansDisplay_Condensed-Regular.ttf",
+                "B": "files/font/NotoSansDisplay/NotoSansDisplay_Condensed-Bold.ttf",
+                "I": "files/font/NotoSansDisplay/NotoSansDisplay_Condensed-Italic.ttf",
+                "BI": "files/font/NotoSansDisplay/NotoSansDisplay_Condensed-BoldItalic.ttf",
+            },
+            "ArchitectsDaughter": {
+                "R": "files/font/Architects_Daughter/ArchitectsDaughter-Regular.ttf",
+                "B": "files/font/Architects_Daughter/ArchitectsDaughter-Regular.ttf",
+                "I": "files/font/Architects_Daughter/ArchitectsDaughter-Regular.ttf",
+                "BI": "files/font/Architects_Daughter/ArchitectsDaughter-Regular.ttf",
+            }
+        }
 
     @property
     def fpdf(self):
@@ -101,7 +115,7 @@ class FotoCalendar:
 
     def __init__(self, orientation, margin, image_width, image_height):
         self._fpdf = None
-
+        self._font = "Helvetica"
         self.orientation = orientation
         self.margin = margin
         self.tmargin = 20
@@ -305,7 +319,7 @@ class FotoCalendar:
         )
         self.fpdf.set_text_color(config.color)
 
-    def _set_font_for_day(self, day: Optional[DayConfig], config: MonthConfig):
+    def _set_font_for_day(self, day: DayConfig | None, config: MonthConfig):
         if not day:
             return
         if day.is_holiday:
@@ -318,7 +332,7 @@ class FotoCalendar:
             self._set_font(config.fonts.weekday)
 
     def get_image_aspect_ratio(self) -> str:
-        return "{:.2f}".format(self.image_width / self.image_height)
+        return f"{self.image_width / self.image_height:.2f}"
 
     def output(self):
         return bytes(self.fpdf.output())

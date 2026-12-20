@@ -13,6 +13,7 @@ jobs:
     permissions:
       contents: read
       issues: write
+      pull-requests: write
 
     steps:
     - name: Checkout code
@@ -34,24 +35,13 @@ jobs:
         uv venv --python 3.14
         uv pip install -e ./web ruff
 
-    - name: Generate Ruff report
-      id: report
-      run: |
-        .venv/bin/ruff check . --select E,F,W,C90 --ignore E501 --config "lint.mccabe.max-complexity = 10" --output-format concise --exit-zero > ruff-report.txt
-        {
-          echo '## Ruff lint report'
-          echo '```'
-          cat ruff-report.txt
-          echo '```'
-        } >> "$GITHUB_STEP_SUMMARY"
-
     - name: Lint with Ruff
       run: |
-        .venv/bin/ruff check . --select E9,F63,F7,F82 --output-format github
+        .venv/bin/ruff check . --output-format github --output-file ruff-report.txt
 
     - name: Comment Ruff report on PR
-      if: ${{ !cancelled() && steps.report.outcome == 'success' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
-      uses: actions/github-script@v7
+      if: ${{ !cancelled() && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
+      uses: actions/github-script@v9
       with:
         script: |
           const fs = require('fs');

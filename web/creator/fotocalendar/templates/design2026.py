@@ -1,25 +1,29 @@
-from creator.fotocalendar.fotocalendar import FotoCalendar
 from creator.fotocalendar.bo.config import DefaultConfig
+from creator.fotocalendar.fotocalendar import FotoCalendar
 
 
 class Design2026FotoCalendar(FotoCalendar):
 
-    _font = "NotoSansDisplay"
-    _is_landscape = False
-    _is_schedule = False
-
-    _fill_colors = ["#F0F0F0", "#E0E0E0", "#D0D0D0"]
+    @property
+    def _fill_colors(self):
+        return ["#F0F0F0", "#E0E0E0", "#D0D0D0"]
 
     def __init__(self, landscape=False, schedule=False):
         if schedule:
             super().__init__("L", 0, 297, 185)
+            self._is_landscape = False
             self._is_schedule = True
         elif landscape:
             super().__init__("L", 0, 186, 210)
             self._is_landscape = True
+            self._is_schedule = False
+
         else:
             super().__init__("P", 0, 210, 180)
+            self._is_landscape = False
+            self._is_schedule = False
         self.tmargin = 0
+        self._font = "NotoSansDisplay"
         self._add_font("Pacifico")
 
     def get_default_config(self, date=None) -> DefaultConfig:
@@ -131,7 +135,7 @@ class Design2026FotoCalendar(FotoCalendar):
 
         # Draw circle with month number
         self._set_font(config.fonts.dayname)
-        text = '{:>02}  '.format(config.date.month)
+        text = f'{config.date.month:>02}  '
         self.__draw_text_circle(x, y, text, config, 30, 90)
 
     def __draw_text_circle(self, x, y, text, config, radius=5.5, font_size=None):

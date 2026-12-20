@@ -1,16 +1,19 @@
-from creator.fotocalendar.fotocalendar import FotoCalendar
-from creator.fotocalendar.templates.landscape import LandscapeFotoCalendar
-from creator.fotocalendar.templates.portrait import PortraitFotoCalendar
-from creator.fotocalendar.templates.design1 import Design1FotoCalendar
-from creator.fotocalendar.templates.vintage import VintageFotoCalendar
-from creator.fotocalendar.templates.design2026 import Design2026FotoCalendar
-from creator.fotocalendar.templates.landscape_modern import LandscapeModernFotoCalendar
-from creator.fotocalendar.bo.config import CalendarConfig
-from creator.fotocalendar.icsparser import get_events_from_ics
-from PIL import Image
-from dateutil.relativedelta import relativedelta
-from datetime import datetime
 from copy import deepcopy
+from datetime import datetime
+
+from dateutil.relativedelta import relativedelta
+from PIL import Image
+
+from creator.fotocalendar.bo.config import CalendarConfig
+from creator.fotocalendar.fotocalendar import FotoCalendar
+from creator.fotocalendar.icsparser import get_events_from_ics
+from creator.fotocalendar.templates.design1 import Design1FotoCalendar
+from creator.fotocalendar.templates.design2026 import Design2026FotoCalendar
+from creator.fotocalendar.templates.fadeout import FadeoutFotoCalendar
+from creator.fotocalendar.templates.landscape import LandscapeFotoCalendar
+from creator.fotocalendar.templates.landscape_modern import LandscapeModernFotoCalendar
+from creator.fotocalendar.templates.portrait import PortraitFotoCalendar
+from creator.fotocalendar.templates.vintage import VintageFotoCalendar
 
 
 def create_for_format(format: str) -> FotoCalendar:
@@ -29,6 +32,9 @@ def create_for_format(format: str) -> FotoCalendar:
     elif format == "PW":
         print("Creating PortraitFotoCalendar (fullwidth) for format", format)
         return PortraitFotoCalendar(False, True)
+    elif format == "PM":
+        print("Creating PortraitFotoCalendar (modern) for format", format)
+        return FadeoutFotoCalendar(False)
     elif format == "V":
         print("Creating HandmadeFotoCalendar for format", format)
         return VintageFotoCalendar()
@@ -44,6 +50,9 @@ def create_for_format(format: str) -> FotoCalendar:
     elif format == "26S":
         print("Creating Design2026FotoCalendar (schedule) for format", format)
         return Design2026FotoCalendar(False, True)
+    elif format == "FO":
+        print("Creating FadeoutFotoCalendar for format", format)
+        return FadeoutFotoCalendar()
     else:
         print("Creating PortraitFotoCalendar for format", format)
         return PortraitFotoCalendar()
@@ -155,7 +164,7 @@ def create_preview_from_request(request) -> FotoCalendar:
             x = 307
             y = 335
             w = 1400
-        elif format == "PF":
+        elif format == "PF" or format == "FO" or format == "PM":
             x = 350
             y = 115
             w = 850

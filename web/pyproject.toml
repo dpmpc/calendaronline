@@ -27,6 +27,11 @@ include = [
     "creator*"
 ]
 
+[tool.ruff.lint]
+preview = true
+select = ["E", "F", "UP", "B", "I"]
+ignore = ["EXE001", "E501"]
+
 [build-system]
 requires = ["setuptools>=82.0.1"]
 build-backend = "setuptools.build_meta"

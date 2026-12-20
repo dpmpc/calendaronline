@@ -1,9 +1,16 @@
-from django.http import HttpResponse, HttpResponseRedirect
-from django.template import loader
-from creator.fotocalendar.bo.config import CalendarConfig
-from creator.fotocalendar.creator import get_default_config_for_format, get_default_config_for_request, get_config_for_request, create_from_config, create_preview_from_request
 import logging
 
+from django.http import HttpResponse, HttpResponseRedirect
+from django.template import loader
+
+from creator.fotocalendar.bo.config import CalendarConfig
+from creator.fotocalendar.creator import (
+    create_from_config,
+    create_preview_from_request,
+    get_config_for_request,
+    get_default_config_for_format,
+    get_default_config_for_request,
+)
 
 logger = logging.getLogger(__name__)
 

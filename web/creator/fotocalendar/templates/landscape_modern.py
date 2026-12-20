@@ -1,5 +1,5 @@
-from creator.fotocalendar.templates.landscape import LandscapeFotoCalendar
 from creator.fotocalendar.bo.config import DefaultConfig
+from creator.fotocalendar.templates.landscape import LandscapeFotoCalendar
 
 
 class LandscapeModernFotoCalendar(LandscapeFotoCalendar):
